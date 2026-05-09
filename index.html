@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="login-page" id="loginPage">
+    <div class="login-box">
+      <h1>Admin Login</h1>
+      <input type="text" id="firstName" placeholder="First Name">
+      <input type="text" id="lastName" placeholder="Last Name">
+      <input type="email" id="email" placeholder="E-mail">
+      <input type="password" id="password" placeholder="Password">
+      <input type="password" id="confirmPassword" placeholder="Confirm Password">
+      <button onclick="login()">Login</button>
+      <p id="errorText"></p>
+    </div>
+  </div>
+
+  <div id="website">
+    <div class="sidebar">
+      <h2 class="logo">Admin Panel</h2>
+      <ul>
+        <li onclick="showSection('dashboard')">Dashboard</li>
+        <li onclick="showSection('users')">Users</li>
+        <li onclick="showSection('orders')">Orders</li>
+        <li onclick="showSection('products')">Products</li>
+        <li onclick="showSection('settings')">Settings</li>
+      </ul>
+    </div>
+
+    <div class="main-content">
+      <section id="dashboard" class="section active-section">
+        <h1>Dashboard Overview</h1>
+        <div class="cards">
+          <div class="card" onclick="showPopup('usersPopup')">
+            <h2>1500+</h2>
+            <p>Total Users</p>
+          </div>
+          <div class="card" onclick="showPopup('ordersPopup')">
+            <h2>850+</h2>
+            <p>Total Orders</p>
+          </div>
+          <div class="card" onclick="showPopup('revenuePopup')">
+            <h2>₹9,50,000</h2>
+            <p>Total Revenue</p>
+          </div>
+          <div class="card" onclick="showPopup('taskPopup')">
+            <h2>45</h2>
+            <p>Pending Tasks</p>
+          </div>
+        </div>
+      </section>
+      <section id="users" class="section">
+        <h1>Users Details</h1>
+        <input type="text"
+        id="searchInput"
+        placeholder="Search User..."
+        onkeyup="searchUsers()">
+        <div class="table-container">
+          <table id="userTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Action</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Aditya Prajapati</td>
+                <td>aditya@gmail.com</td>
+                <td>
+                  <button onclick="showDetails('Aditya Prajapati','Developer','Active')">
+                    View
+                  </button>
+                </td>
+                <td>Active</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Raju Prajapati</td>
+                <td>raju@gmail.com</td>
+                <td>
+                  <button onclick="showDetails('Raju Prajapati','Manager','Inactive')">
+                    View
+                  </button>
+                </td>
+                <td>Inactive</td>
+              </tr>
+
+              <tr>
+                <td>3</td>
+                <td>Shireesha Jarupula</td>
+                <td>shireesha@gmail.com</td>
+                <td>
+                  <button onclick="showDetails('Shireesha Jarupula','Frontend Developer','Active')">
+                    View
+                  </button>
+                </td>
+                <td>Active</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Ravinder Badavth</td>
+                <td>ravinder@gmail.com</td>
+                <td>
+                  <button onclick="showDetails('Ravinder Badavth','UI Designer','Active')">
+                    View
+                  </button>
+                </td>
+                <td>Active</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Charan Badavath</td>
+                <td>charan@gmail.com</td>
+                <td>
+                  <button onclick="showDetails('Charan Badavath','Tester','Inactive')">
+                    View
+                  </button>
+                </td>
+                <td>Inactive</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>Roja</td>
+                <td>roja@gmail.com</td>
+                <td>
+                  <button onclick="showDetails('Roja','HR','Active')">
+                    View
+                  </button>
+                </td>
+                <td>Active</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>Srikanth</td>
+                <td>srikanth@gmail.com</td>
+                <td>
+                  <button onclick="showDetails('Srikanth','Backend Developer','Active')">
+                    View
+                  </button>
+                </td>
+                <td>Active</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td>Anjali</td>
+                <td>anjali@gmail.com</td>
+                <td>
+                  <button onclick="showDetails('Anjali','Data Analyst','Inactive')">
+                    View
+                  </button>
+                </td>
+                <td>Inactive</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td>Lingya</td>
+                <td>lingya@gmail.com</td>
+                <td>
+                  <button onclick="showDetails('Lingya','Support Engineer','Active')">
+                    View
+                  </button>
+                </td>
+                <td>Active</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td>Jyoti</td>
+                <td>jyoti@gmail.com</td>
+                <td>
+                  <button onclick="showDetails('Jyoti','Team Lead','Active')">
+                    View
+                  </button>
+                </td>
+                <td>Active</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="orders" class="section">
+        <h1>Orders Details</h1>
+        <div class="cards">
+          <div class="card">
+            <h2>HP Laptop</h2>
+            <p>User : Raju Prajapati</p>
+            <p>Cost : ₹75,000</p>
+          </div>
+          <div class="card">
+            <h2>iPhone</h2>
+            <p>User : Charan Badavath</p>
+            <p>Delivery : Tomorrow</p>
+            <p>Cost : ₹1,20,000</p>
+          </div>
+        </div>
+      </section>
+      <section id="products" class="section">
+        <h1>Products</h1>
+        <div class="product-grid">
+          <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500">
+            <h2>HP Laptop</h2>
+            <p>₹75,000</p>
+            <button onclick="alert('Laptop Booking Successful')">
+              Book Now
+            </button>
+          </div>
+          <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500">
+            <h2>iPhone</h2>
+            <p>₹1,20,000</p>
+            <button onclick="alert('Phone Booking Successful')">
+              Book Now
+            </button>
+          </div>
+          <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500">
+            <h2>Headphones</h2>
+            <p>₹5,000</p>
+            <button onclick="alert('Headphones Booking Successful')">
+              Book Now
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="settings" class="section">
+        <h1>Settings</h1>
+        <div class="settings-box">
+          <button onclick="toggleDarkMode()">
+            Dark Mode
+          </button>
+          <button>
+            Sign In
+          </button>
+          <button>
+            Change Password
+          </button>
+          <button>
+            Edit Profile
+          </button>
+          <button onclick="logout()">
+            Logout
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="close"
+      onclick="closeModal()">&times;</span>
+      <h2>User Details</h2>
+      <p id="userName"></p>
+      <p id="userRole"></p>
+      <p id="userStatus"></p>
+    </div>
+  </div>
+
+  <div class="popup" id="usersPopup">
+    <div class="popup-content">
+      <span class="close-btn"
+      onclick="closePopup('usersPopup')">
+      &times;
+      </span>
+      <h1>Total Users Details</h1>
+      <p>1500+ Users Registered</p>
+    </div>
+  </div>
+
+  <div class="popup" id="ordersPopup">
+    <div class="popup-content">
+      <span class="close-btn"
+      onclick="closePopup('ordersPopup')">
+      &times;
+      </span>
+      <h1>Total Orders</h1>
+      <p>850+ Orders Completed</p>
+    </div>
+  </div>
+
+  <div class="popup" id="revenuePopup">
+    <div class="popup-content">
+      <span class="close-btn"
+      onclick="closePopup('revenuePopup')">
+      &times;
+      </span>
+      <h1>Total Revenue</h1>
+      <p>₹9,50,000 Revenue Generated</p>
+    </div>
+  </div>
+
+  <div class="popup" id="taskPopup">
+    <div class="popup-content">
+      <span class="close-btn"
+      onclick="closePopup('taskPopup')">
+      &times;
+      </span>
+      <h1>Pending Tasks</h1>
+      <ul>
+        <li>Raju - Laptop Delivery</li>
+        <li>Shireesha - Payment Pending</li>
+        <li>Charan - Verification</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
